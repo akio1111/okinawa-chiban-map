@@ -1,4 +1,4 @@
-const SHELL = 'chiban-shell-v2', TILES = 'chiban-basemap-v1';
+const SHELL = 'chiban-shell-v3', TILES = 'chiban-basemap-v1';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'lib/maplibre-gl.js', 'lib/maplibre-gl.css', 'lib/pmtiles.js', 'fonts/bold/0-255.pbf', 'icons/icon-180.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('chiban-shell') && k !== SHELL).map(k => caches.delete(k))))); self.clients.claim(); });

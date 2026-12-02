@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '2026.12.02';
+const VERSION = '2026.12.02b';
 const PMTILES_URL = new URL('data/chiban.pmtiles', location.href).href;
 const DATA_CACHE = 'chiban-data-v1';
 const $ = id => document.getElementById(id);
@@ -32,11 +32,12 @@ const MOJ_ATTR = '法務省 登記所備付地図データ（加工）';
 
 async function init() {
   const key = await pmtilesKey();
-  const saved = JSON.parse(localStorage.getItem('view') || 'null');
+  // 起動時は常に国頭村役場（国頭村字辺土名121）を表示
+  const HOME = [128.178153, 26.745762];
   const map = new maplibregl.Map({
     container: 'map',
-    center: saved ? saved.c : [127.6792, 26.2124],
-    zoom: saved ? saved.z : 15,
+    center: HOME,
+    zoom: 17,
     minZoom: 8, maxZoom: 20,
     maxBounds: [[126.9, 25.9], [128.6, 27.0]],
     attributionControl: { compact: true },
@@ -97,7 +98,7 @@ async function init() {
   map.on('idle', update);
   let upT; map.on('data', e => { if (e.sourceId === 'chiban') { clearTimeout(upT); upT = setTimeout(update, 150); } });
   map.on('dragstart', () => { target = null; });
-  map.on('moveend', () => { update(); localStorage.setItem('view', JSON.stringify({ c: map.getCenter().toArray(), z: map.getZoom() })); });
+  map.on('moveend', () => { update(); });
 
   $('copyBtn').onclick = async () => {
     if (!current) return toast('地番がありません');
