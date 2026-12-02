@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="地番マップ">
+<meta name="theme-color" content="#b71c1c">
+<title>沖縄本島 地番マップ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+<div id="cross" aria-hidden="true"></div>
+
+<section id="panel">
+  <div id="panelLabel">画面中央の地番</div>
+  <div id="chiban">—</div>
+  <div id="sub"></div>
+  <div id="panelBtns">
+    <button id="copyBtn" class="small">コピー</button>
+    <button id="mapsBtn" class="small">マップで開く</button>
+  </div>
+</section>
+
+<div id="hint" hidden>拡大すると地番が表示されます</div>
+<div id="net" hidden>オフライン</div>
+
+<nav id="bar">
+  <button id="gpsBtn" class="big primary">📍<span>現在地</span></button>
+  <button id="searchBtn" class="big">🔍<span>地番検索</span></button>
+  <button id="layerBtn" class="big">🗺<span>写真</span></button>
+  <button id="menuBtn" class="big">⚙︎<span>設定</span></button>
+</nav>
+
+<div id="searchSheet" class="sheet" hidden>
+  <div class="sheetHead"><b>地番検索</b><button class="close" data-close="searchSheet">✕</button></div>
+  <label>市町村<select id="selCity"></select></label>
+  <label>字・町名<select id="selArea" disabled></select></label>
+  <label>地番<input id="inNo" type="text" inputmode="text" placeholder="例 153-3 または 153" autocomplete="off" disabled></label>
+  <ul id="results"></ul>
+</div>
+
+<div id="menuSheet" class="sheet" hidden>
+  <div class="sheetHead"><b>設定</b><button class="close" data-close="menuSheet">✕</button></div>
+  <button id="dlBtn" class="wide">地図データを端末に保存（オフライン用・約70MB）</button>
+  <div id="dlStatus"></div>
+  <button id="delBtn" class="wide ghost">保存データを削除</button>
+  <p class="note">地番データ：法務省 登記所備付地図データ（G空間情報センター、2026年版）を加工。背景地図：国土地理院。<br>任意座標系の地図（位置が確定していない地域）は含まれません。地番は登記上のもので、住居表示（番地）と異なる地域があります。現場判断は必ず他の情報と併せて行ってください。</p>
+  <p class="note" id="ver"></p>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="lib/pmtiles.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
