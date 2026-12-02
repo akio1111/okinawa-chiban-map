@@ -209,7 +209,7 @@ async function init() {
 }
 
 // ---------- パスコード ----------
-const PASS_HASH = '983f94af81584457c38fe2f82d0a2f09480796561dfb6a91dfad0ea045735538';
+const PASS_HASH = '63ad6a76c7befff45f198f8568fdd32387e7efb8f0dc57b38d4adb8ddcefe563';
 async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('okinawa-chiban:' + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 async function gate() {
   if (PASS_HASH.startsWith('__') || localStorage.getItem('pass') === PASS_HASH) return;
